@@ -7,7 +7,8 @@
 <style>
   * { box-sizing: border-box; }
   body { font-family: system-ui, sans-serif; margin: 0 auto; padding: 24px; max-width: 1240px; color: #1d2a30; background: #f6f8f8; }
-  h1 { margin: 0 0 20px; }
+  h1 { margin: 0 0 6px; }
+  .note { margin: 0 0 20px; font-size: 0.9rem; color: #45555b; }
   .layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 32px; align-items: start; }
 
   /* Left side: search, sort and the list of names */
@@ -38,6 +39,7 @@
 </head>
 <body>
 <h1>My birds (<span id="count"></span>)</h1>
+<p class="note">Photos are the best ones I have of each species, not necessarily the first ones I took.</p>
 
 <div class="layout">
 <div class="side">
@@ -135,7 +137,10 @@ function show() {
       const img = add(link, "img");
       img.alt = b.name;
       img.loading = "lazy";
-      img.onerror = () => link.replaceWith(noPhotoBox(b));
+      img.onerror = () => {
+        link.replaceWith(noPhotoBox(b));
+        dateLine.textContent = "Date of first sighting: " + formatDate(b.date);
+      };
       img.src = b.photo;
     } else {
       card.append(noPhotoBox(b));
@@ -146,7 +151,7 @@ function show() {
     add(text, "p").append(Object.assign(document.createElement("i"), { textContent: b.scientific }));
     const where = [b.place, b.country].filter(Boolean).join(", ");
     if (where) add(text, "p", where);
-    add(text, "p", "Date: " + formatDate(b.date));
+    const dateLine = add(text, "p", (b.photo ? "Date of photograph: " : "Date of first sighting: ") + formatDate(b.date));
     if (b.description) add(text, "p", b.description, "description");
   }
 }
