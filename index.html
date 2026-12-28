@@ -5,24 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My birds</title>
 <style>
-  body { font-family: system-ui, sans-serif; margin: 0 auto; padding: 24px; max-width: 1100px; color: #1d2a30; background: #f6f8f8; }
-  h1 { margin: 0 0 16px; }
-  .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-  input, select { font: inherit; padding: 8px 10px; border: 1px solid #9aa8ad; border-radius: 6px; background: #fff; color: inherit; }
-  #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
-  .card { background: #fff; border: 1px solid #d5dddf; border-radius: 8px; overflow: hidden; }
-  .card img, .nophoto { width: 100%; height: 170px; object-fit: cover; display: block; background: #dfe7e9; }
-  .nophoto { display: grid; place-items: center; color: #52636a; }
-  .text { padding: 12px; }
-  .text h2 { font-size: 1.05rem; margin: 0 0 4px; }
-  .text p { margin: 2px 0; font-size: 0.9rem; color: #45555b; }
-  .text .description { margin-top: 8px; color: #1d2a30; overflow-wrap: anywhere; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; margin: 0 auto; padding: 24px; max-width: 1240px; color: #1d2a30; background: #f6f8f8; }
+  h1 { margin: 0 0 20px; }
+  .layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 32px; align-items: start; }
+
+  /* Left side: search, sort and the list of names */
+  .side { position: sticky; top: 16px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; gap: 10px; }
+  input, select { font: inherit; width: 100%; padding: 8px 10px; border: 1px solid #9aa8ad; border-radius: 6px; background: #fff; color: inherit; }
+  #names { overflow-y: auto; border-top: 1px solid #d5dddf; padding-top: 6px; }
+  #names a { display: block; padding: 6px 8px; border-radius: 6px; color: #1f5a6b; text-decoration: none; }
+  #names a:hover { background: #dfe7e9; }
+
+  /* Right side: one large card per bird */
+  #grid { display: grid; gap: 32px; }
+  .card { background: #fff; border: 1px solid #d5dddf; border-radius: 8px; overflow: hidden; scroll-margin-top: 16px; }
+  .card img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; display: block; background: #e6ecee; }
+  .nophoto { height: 130px; display: grid; place-items: center; background: #dfe7e9; color: #45555b; }
+  .text { padding: 16px 20px 20px; }
+  .text h2 { font-size: 1.4rem; margin: 0 0 4px; }
+  .text p { margin: 3px 0; color: #45555b; }
+  .text .description { margin-top: 10px; color: #1d2a30; max-width: 65ch; overflow-wrap: anywhere; }
+
+  /* Phones: names go in a short scrolling box above the birds */
+  @media (max-width: 720px) {
+    body { padding: 14px; }
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .side { position: static; max-height: none; }
+    #names { max-height: 190px; }
+  }
 </style>
 </head>
 <body>
 <h1>My birds (<span id="count"></span>)</h1>
 
-<div class="controls">
+<div class="layout">
+<div class="side">
   <input id="search" type="search" placeholder="Search" aria-label="Search birds">
   <select id="sort" aria-label="Sort birds">
     <option value="az">Name A to Z</option>
@@ -33,22 +51,18 @@
     <option value="seen">Seen first</option>
     <option value="notseen">Not seen first</option>
   </select>
+  <nav id="names" aria-label="Bird names"></nav>
 </div>
 
 <div id="grid"></div>
+</div>
 
+<!-- Your birds are in birds.js -->
+<script src="birds.js"></script>
 <script>
-// EDIT THIS LIST: one { ... } block per species.
-// photo: a file in the "photos" folder next to this page, or "" if you have none.
-// date: YYYY-MM-DD, or "".
-// seen: true or false. Only shows when there is no photo.
-// description: optional, leave it out if you have nothing to add.
-const birds = [
-  { name: "American Oystercatcher", scientific: "Haematopus palliatus", place: "Ilha do Boi, Espirito Santo", country: "Brazil", date: "2026-12-28", seen: true, photo: "photos/Brazil/espirito-santo/american-oystercatcher-ilhadoboi-12-27-26.jpg", description: "Saw a flock of 109 individuals." },
-  { name: "Brown Booby", scientific: "Sula leucogaster", place: "Ilha do Boi, Espirito Santo", country: "Brazil", date: "2026-12-28", seen: true, photo: "photos/Brazil/espirito-santo/brown-booby-ilhadoboi-12-27-26.jpg"},
-  { name: "Sayaca Tanager", scientific: "Thraupis sayaca", place: "Ilha do Boi, Espirito Santo", country: "Brazil", date: "2026-12-28", seen: true, photo: "photos/Brazil/espirito-santo/sayaca-tanager-ilhadoboi-12-27-26.jpg"},
-  { name: "Spotted Sandpiper", scientific: "Actitis macularius", place: "Ilha do Boi, Espirito Santo", country: "Brazil", date: "2026-12-28", seen: true, photo: "photos/Brazil/espirito-santo/spotted-sandpiper-ilhadoboi-12-27-26.jpg"},
-];
+if (typeof birds === "undefined") {
+  document.getElementById("grid").textContent = "The bird list didn't load. Check that birds.js is next to this page and has no missing commas or quotes.";
+}
 
 // A bird with a photo counts as seen
 const isSeen = b => b.seen === true || Boolean(b.photo);
@@ -85,6 +99,7 @@ function noPhotoBox(bird) {
 }
 
 const grid = document.getElementById("grid");
+const names = document.getElementById("names");
 const search = document.getElementById("search");
 const sort = document.getElementById("sort");
 
@@ -96,6 +111,9 @@ function add(parent, tag, text, className) {
   return el;
 }
 
+// "Great Kiskadee" becomes "great-kiskadee", used for links to each bird
+const slug = name => name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-");
+
 function show() {
   const term = search.value.trim().toLowerCase();
   const list = birds
@@ -104,13 +122,20 @@ function show() {
 
   document.getElementById("count").textContent = list.length;
   grid.replaceChildren();
+  names.replaceChildren();
 
   for (const b of list) {
     const card = add(grid, "div", "", "card");
+    card.id = slug(b.name);
+    add(names, "a", b.name).href = "#" + card.id;
+
     if (b.photo) {
-      const img = add(card, "img");
+      const link = add(card, "a"); // click a photo to open it full size
+      link.href = b.photo;
+      const img = add(link, "img");
       img.alt = b.name;
-      img.onerror = () => img.replaceWith(noPhotoBox(b));
+      img.loading = "lazy";
+      img.onerror = () => link.replaceWith(noPhotoBox(b));
       img.src = b.photo;
     } else {
       card.append(noPhotoBox(b));
@@ -129,6 +154,8 @@ function show() {
 search.addEventListener("input", show);
 sort.addEventListener("change", show);
 show();
+// Open at the right bird if the address ends in one, like #great-kiskadee
+document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
 </script>
 </body>
 </html>
