@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My birds</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0 auto; padding: 24px; max-width: 1100px; color: #1d2a30; background: #f6f8f8; }
+  h1 { margin: 0 0 16px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  input, select { font: inherit; padding: 8px 10px; border: 1px solid #9aa8ad; border-radius: 6px; background: #fff; color: inherit; }
+  #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+  .card { background: #fff; border: 1px solid #d5dddf; border-radius: 8px; overflow: hidden; }
+  .card img, .nophoto { width: 100%; height: 170px; object-fit: cover; display: block; background: #dfe7e9; }
+  .nophoto { display: grid; place-items: center; color: #52636a; }
+  .text { padding: 12px; }
+  .text h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  .text p { margin: 2px 0; font-size: 0.9rem; color: #45555b; }
+</style>
+</head>
+<body>
+<h1>My birds (<span id="count"></span>)</h1>
+
+<div class="controls">
+  <input id="search" type="search" placeholder="Search" aria-label="Search birds">
+  <select id="sort" aria-label="Sort birds">
+    <option value="az">Name A to Z</option>
+    <option value="za">Name Z to A</option>
+    <option value="scientific">Scientific name</option>
+    <option value="newest">Newest first</option>
+  </select>
+</div>
+
+<div id="grid"></div>
+
+<script>
+// EDIT THIS LIST: one { ... } block per species.
+// photo: a file in the "photos" folder next to this page. date: YYYY-MM-DD, or "".
+const birds = [
+  { name: "American Oystercatcher", scientific: "Haematopus palliatus", place: "Vila Velha", date: "", photo: "photos/american-oystercatcher.jpg" },
+  // Examples: replace these with your own birds
+  { name: "Great Kiskadee", scientific: "Pitangus sulphuratus", place: "", date: "", photo: "photos/great-kiskadee.jpg" },
+  { name: "Black Skimmer", scientific: "Rynchops niger", place: "", date: "", photo: "photos/black-skimmer.jpg" },
+];
+
+const sorters = {
+  az: (a, b) => a.name.localeCompare(b.name),
+  za: (a, b) => b.name.localeCompare(a.name),
+  scientific: (a, b) => a.scientific.localeCompare(b.scientific),
+  newest: (a, b) => b.date.localeCompare(a.date),
+};
+
+const grid = document.getElementById("grid");
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+
+function add(parent, tag, text, className) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (className) el.className = className;
+  parent.append(el);
+  return el;
+}
+
+function show() {
+  const term = search.value.trim().toLowerCase();
+  const list = birds
+    .filter(b => (b.name + " " + b.scientific + " " + b.place).toLowerCase().includes(term))
+    .sort(sorters[sort.value]);
+
+  document.getElementById("count").textContent = list.length;
+  grid.replaceChildren();
+
+  for (const b of list) {
+    const card = add(grid, "div", "", "card");
+    const img = add(card, "img");
+    img.alt = b.name;
+    img.onerror = () => {
+      const box = document.createElement("div");
+      box.className = "nophoto";
+      box.textContent = "No photo yet";
+      img.replaceWith(box);
+    };
+    img.src = b.photo || "photos/none.jpg";
+
+    const text = add(card, "div", "", "text");
+    add(text, "h2", b.name);
+    add(text, "p").append(Object.assign(document.createElement("i"), { textContent: b.scientific }));
+    const details = [b.place, b.date].filter(Boolean).join(", ");
+    if (details) add(text, "p", details);
+  }
+}
+
+search.addEventListener("input", show);
+sort.addEventListener("change", show);
+show();
+</script>
+</body>
+</html>
