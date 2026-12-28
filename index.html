@@ -29,6 +29,9 @@
     <option value="za">Name Z to A</option>
     <option value="scientific">Scientific name</option>
     <option value="newest">Newest first</option>
+    <option value="country">Country</option>
+    <option value="seen">Seen first</option>
+    <option value="notseen">Not seen first</option>
   </select>
 </div>
 
@@ -41,17 +44,29 @@
 // seen: true or false. Only shows when there is no photo.
 // description: optional, leave it out if you have nothing to add.
 const birds = [
-  { name: "American Oystercatcher", scientific: "Haematopus palliatus", place: "Vila Velha", date: "", seen: true, photo: "photos/american-oystercatcher.jpg", description: "Counted 109 individually." },
+  { name: "American Oystercatcher", scientific: "Haematopus palliatus", place: "Vila Velha", country: "Brazil", date: "", seen: true, photo: "photos/american-oystercatcher.jpg", description: "Counted 109 individually." },
   // Examples: replace these with your own birds
-  { name: "Great Kiskadee", scientific: "Pitangus sulphuratus", place: "", date: "2026-01-15", seen: true, photo: "" },
-  { name: "Black Skimmer", scientific: "Rynchops niger", place: "", date: "2026-02-20", seen: false, photo: "" },
+  { name: "Great Kiskadee", scientific: "Pitangus sulphuratus", place: "", country: "Brazil", date: "2026-01-15", seen: true, photo: "" },
+  { name: "Black Skimmer", scientific: "Rynchops niger", place: "", country: "Brazil", date: "2026-02-20", seen: false, photo: "" },
 ];
+
+// A bird with a photo counts as seen
+const isSeen = b => b.seen === true || Boolean(b.photo);
+const byName = (a, b) => a.name.localeCompare(b.name);
+
+function byCountry(a, b) {
+  if (!a.country !== !b.country) return a.country ? -1 : 1; // blank countries go last
+  return (a.country || "").localeCompare(b.country || "") || byName(a, b);
+}
 
 const sorters = {
   az: (a, b) => a.name.localeCompare(b.name),
   za: (a, b) => b.name.localeCompare(a.name),
   scientific: (a, b) => a.scientific.localeCompare(b.scientific),
   newest: (a, b) => (b.date || "").localeCompare(a.date || ""),
+  country: byCountry,
+  seen: (a, b) => isSeen(b) - isSeen(a) || byName(a, b),
+  notseen: (a, b) => isSeen(a) - isSeen(b) || byName(a, b),
 };
 
 // Turns "2026-12-27" into a readable date in the visitor's language
@@ -84,7 +99,7 @@ function add(parent, tag, text, className) {
 function show() {
   const term = search.value.trim().toLowerCase();
   const list = birds
-    .filter(b => (b.name + " " + b.scientific + " " + b.place).toLowerCase().includes(term))
+    .filter(b => [b.name, b.scientific, b.place, b.country].join(" ").toLowerCase().includes(term))
     .sort(sorters[sort.value]);
 
   document.getElementById("count").textContent = list.length;
@@ -104,7 +119,8 @@ function show() {
     const text = add(card, "div", "", "text");
     add(text, "h2", b.name);
     add(text, "p").append(Object.assign(document.createElement("i"), { textContent: b.scientific }));
-    if (b.place) add(text, "p", b.place);
+    const where = [b.place, b.country].filter(Boolean).join(", ");
+    if (where) add(text, "p", where);
     add(text, "p", "Date: " + formatDate(b.date));
     if (b.description) add(text, "p", b.description, "description");
   }
