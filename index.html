@@ -16,6 +16,7 @@
   .text { padding: 12px; }
   .text h2 { font-size: 1.05rem; margin: 0 0 4px; }
   .text p { margin: 2px 0; font-size: 0.9rem; color: #45555b; }
+  .text .description { margin-top: 8px; color: #1d2a30; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -35,20 +36,38 @@
 
 <script>
 // EDIT THIS LIST: one { ... } block per species.
-// photo: a file in the "photos" folder next to this page. date: YYYY-MM-DD, or "".
+// photo: a file in the "photos" folder next to this page, or "" if you have none.
+// date: YYYY-MM-DD, or "".
+// seen: true or false. Only shows when there is no photo.
+// description: optional, leave it out if you have nothing to add.
 const birds = [
-  { name: "American Oystercatcher", scientific: "Haematopus palliatus", place: "Vila Velha", date: "", photo: "photos/american-oystercatcher.jpg" },
+  { name: "American Oystercatcher", scientific: "Haematopus palliatus", place: "Vila Velha", date: "", seen: true, photo: "photos/american-oystercatcher.jpg", description: "Counted 109 individually." },
   // Examples: replace these with your own birds
-  { name: "Great Kiskadee", scientific: "Pitangus sulphuratus", place: "", date: "", photo: "photos/great-kiskadee.jpg" },
-  { name: "Black Skimmer", scientific: "Rynchops niger", place: "", date: "", photo: "photos/black-skimmer.jpg" },
+  { name: "Great Kiskadee", scientific: "Pitangus sulphuratus", place: "", date: "2026-01-15", seen: true, photo: "" },
+  { name: "Black Skimmer", scientific: "Rynchops niger", place: "", date: "2026-02-20", seen: false, photo: "" },
 ];
 
 const sorters = {
   az: (a, b) => a.name.localeCompare(b.name),
   za: (a, b) => b.name.localeCompare(a.name),
   scientific: (a, b) => a.scientific.localeCompare(b.scientific),
-  newest: (a, b) => b.date.localeCompare(a.date),
+  newest: (a, b) => (b.date || "").localeCompare(a.date || ""),
 };
+
+// Turns "2026-12-27" into a readable date in the visitor's language
+function formatDate(date) {
+  if (!date) return "not recorded";
+  const d = new Date(date + "T00:00:00Z");
+  if (isNaN(d)) return date;
+  return d.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+function noPhotoBox(bird) {
+  const box = document.createElement("div");
+  box.className = "nophoto";
+  box.textContent = bird.seen === true ? "Seen but not photographed" : "Heard but not seen";
+  return box;
+}
 
 const grid = document.getElementById("grid");
 const search = document.getElementById("search");
@@ -73,21 +92,21 @@ function show() {
 
   for (const b of list) {
     const card = add(grid, "div", "", "card");
-    const img = add(card, "img");
-    img.alt = b.name;
-    img.onerror = () => {
-      const box = document.createElement("div");
-      box.className = "nophoto";
-      box.textContent = "No photo yet";
-      img.replaceWith(box);
-    };
-    img.src = b.photo || "photos/none.jpg";
+    if (b.photo) {
+      const img = add(card, "img");
+      img.alt = b.name;
+      img.onerror = () => img.replaceWith(noPhotoBox(b));
+      img.src = b.photo;
+    } else {
+      card.append(noPhotoBox(b));
+    }
 
     const text = add(card, "div", "", "text");
     add(text, "h2", b.name);
     add(text, "p").append(Object.assign(document.createElement("i"), { textContent: b.scientific }));
-    const details = [b.place, b.date].filter(Boolean).join(", ");
-    if (details) add(text, "p", details);
+    if (b.place) add(text, "p", b.place);
+    add(text, "p", "Date: " + formatDate(b.date));
+    if (b.description) add(text, "p", b.description, "description");
   }
 }
 
