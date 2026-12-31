@@ -7,7 +7,7 @@ const birds = [
   //Espirito Santo
   { name: "American Oystercatcher", scientific: "Haematopus palliatus", place: "Ilha do Boi, Espirito Santo", country: "Brazil", date: "2026-12-27", seen: true, photo: "photos/Brazil/espirito-santo/american-oystercatcher-ilhadoboi-12-27-26.jpg", description: "Flock of 109 individuals." },
   { name: "Brown Booby", scientific: "Sula leucogaster", place: "Ilha do Boi, Espirito Santo", country: "Brazil", date: "2026-12-27", seen: true, photo: "photos/Brazil/espirito-santo/brown-booby-ilhadoboi-12-27-26.jpg" },
-  { name: "Sayaca Tanager", scientific: "Thraupis sayaca", place: "Ilha do Boi, Espirito Santo", country: "Brazil", date: "2026-12-27", seen: true, photo: "photos/Brazil/espirito-santo/sayaca-tanager-ilhadoboi-12-27-26.jpg" },
+  { name: "Sayaca Tanager", scientific: "Thraupis sayaca", place: "Ilha do Boi, Espirito Santo", country: "Brazil", date: "2026-12-31", seen: true, photo: "photos/Brazil/sao-paulo/sayaca-tanager.png" },
   { name: "Spotted Sandpiper", scientific: "Actitis macularius", place: "Ilha do Boi, Espirito Santo", country: "Brazil", date: "2026-12-27", seen: true, photo: "photos/Brazil/espirito-santo/spotted-sandpiper-ilhadoboi-12-27-26.jpg" },
 
   { name: "Turkey Vulture", scientific: "Cathartes aura", place: "Parque Estadual Paulo Cesar Vinha, Espirito Santo", country: "Brazil", date: "2026-12-26", seen: true, photo: "photos/Brazil/espirito-santo/turkey-vulture-paulo-cesar-12-26-26.jpg" },
@@ -41,14 +41,14 @@ const birds = [
   { name: "Black Vulture", scientific: "Coragyps atratus", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-18", seen: true, photo: "photos/Brazil/sao-paulo/black-vulture-vinhedo-12-18-26.jpg" },
   { name: "Boat-Billed Flycatcher", scientific: "Megarynchus pitangua", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-18", seen: true, photo: "photos/Brazil/sao-paulo/boat-billed-flycatcher-vinhedo-12-18-26.jpg" },
   { name: "Chalk-Browed Mockingbird", scientific: "Mimus saturninus", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-19", seen: true, photo: "photos/Brazil/sao-paulo/chalk-browned-mockingbird-vinhedo-12-19-26.jpg" },
-  { name: "Common Gallinule", scientific: "Gallinula galeata", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-19", seen: true, photo: "photos/Brazil/sao-paulo/common-gallinule-vinhedo-12-19-26.jpg" },
+  { name: "Common Gallinule", scientific: "Gallinula galeata", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-31", seen: true, photo: "photos/Brazil/sao-paulo/common-gallinule.png" },
   { name: "Creamy-Bellied Thrush", scientific: "Turdus amaurochalinus", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-18", seen: true, photo: "photos/Brazil/sao-paulo/creamy-bellied-thrush-vinhedo-12-18-26.jpg" },
   { name: "Dusky-Legged Guan", scientific: "Penelope obscura", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-19", seen: true, photo: "photos/Brazil/sao-paulo/dusky-legged-guan-vinhedo-12-19-26.jpg" },
-  { name: "Eared Dove", scientific: "Zenaida auriculata", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-18", seen: true, photo: "photos/Brazil/sao-paulo/eared-dove-vinhedo-12-18-26.jpg" },
+  { name: "Eared Dove", scientific: "Zenaida auriculata", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-31", seen: true, photo: "photos/Brazil/sao-paulo/eared-dove.png" },
   { name: "Glittering-Bellied Emerald", scientific: "Chlorostilbon lucidus", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-20", seen: true, photo: "photos/Brazil/sao-paulo/glittering-bellied-emerald-vinhedo-12-20-26.jpg" },
   { name: "Great Egret", scientific: "Ardea alba", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-20", seen: true, photo: "photos/Brazil/sao-paulo/great-egret-vinhedo-12-20-26.jpg" },
   { name: "Great Kiskadee", scientific: "Pitangus sulphuratus", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-18", seen: true, photo: "photos/Brazil/sao-paulo/great-kiskadee-vinhedo-12-18-26.jpg" },
-  { name: "Green Ibis", scientific: "Mesembrinibis cayennensis", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-19", seen: true, photo: "photos/Brazil/sao-paulo/green-ibis-vinhedo-12-19-26.jpg" },
+  { name: "Green Ibis", scientific: "Mesembrinibis cayennensis", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-31", seen: true, photo: "photos/Brazil/sao-paulo/green-ibis.png" },
   { name: "Guira Cuckoo", scientific: "Guira guira", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-19", seen: true, photo: "photos/Brazil/sao-paulo/guira-cuckoo-vinhedo-12-19-26.jpg" },
   { name: "Limpkin", scientific: "Aramus guarauna", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-18", seen: true, photo: "photos/Brazil/sao-paulo/limpkin-vinhedo-12-18-26.jpg" },
   { name: "Lined Seedeater", scientific: "Sporophila lineola", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-18", seen: true, photo: "photos/Brazil/sao-paulo/lined-seedeater-vinhedo-12-18-26.jpg" },
@@ -59,7 +59,7 @@ const birds = [
   { name: "Picazuro Pigeon", scientific: "Patagioenas picazuro", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-18", seen: true, photo: "photos/Brazil/sao-paulo/picazuro-pigeon-vinhedo-12-18-26.jpg" },
   { name: "Rock Dove", scientific: "Columba livia", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-18", seen: true, photo: "photos/Brazil/sao-paulo/rock-dove-vinhedo-12-18-26.jpg" },
   { name: "Rufous Hornero", scientific: "Furnarius rufus", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-19", seen: true, photo: "photos/Brazil/sao-paulo/rufous-hornero-vinhedo-12-19-26.jpg" },
-  { name: "Shiny Cowbird", scientific: "Molothrus bonariensis", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-20", seen: true, photo: "photos/Brazil/sao-paulo/shiny-cowbird-vinhedo-12-20-26.jpg" },
+  { name: "Shiny Cowbird", scientific: "Molothrus bonariensis", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-31", seen: true, photo: "photos/Brazil/sao-paulo/shiny-cowbird.png" },
   { name: "Short-Crested Flycatcher", scientific: "Myiarchus ferox", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-19", seen: true, photo: "photos/Brazil/sao-paulo/short-crested-flycatcher-vinhedo-12-19-26.jpg" },
   { name: "Slaty-Breasted Wood-Rail", scientific: "Aramides saracura", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-20", seen: true, photo: "photos/Brazil/sao-paulo/slaty-breasted-wood-rail-vinhedo-12-20-26.jpg" },
   { name: "Snowy Egret", scientific: "Egretta thula", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-28", seen: true, photo: "photos/Brazil/sao-paulo/snowy-egret.jpg" },
@@ -79,7 +79,10 @@ const birds = [
   // Second photo of the same species, not shown:
   // { name: "White Woodpecker", scientific: "Melanerpes candidus", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-20", seen: true, photo: "photos/Brazil/sao-paulo/white-woodpecker-vinhedo-12-20-26.jpg" },
   { name: "Yellow-Headed Caracara", scientific: "Daptrius chimachima", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-19", seen: true, photo: "photos/Brazil/sao-paulo/yellow-headed-caracara-vinhedo-12-19-26.jpg" },
-
+  { name: "Crested Caracara", scientific: "Caracara plancus", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-30", seen: true, photo: "photos/Brazil/sao-paulo/crested-caracara.jpg" },
+  { name: "Crested Caracara (Juvenile)", scientific: "Caracara plancus", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-30", seen: true, photo: "photos/Brazil/sao-paulo/crested-caracara-juvenile.png" },
+  { name: "Burnished-Buff Tanager", scientific: "Stilpnia cayana", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-31", seen: true, photo: "photos/Brazil/sao-paulo/burnished-buff-tanager.png" },
+  { name: "White-Faced Whistling-Duck", scientific: "Dendrocygna viduata", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-31", seen: true, photo: "photos/Brazil/sao-paulo/white-faced-whistling-duck.png" },
   // No photo
   { name: "Rufous-Browed Peppershrike", scientific: "Cyclarhis gujanensis", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-21", seen: true, photo: "" },
   { name: "Fork-Tailed Flycatcher", scientific: "Tyrannus savana", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-20", seen: true, photo: "" },
@@ -87,9 +90,9 @@ const birds = [
   { name: "Palm Tanager", scientific: "Thraupis palmarum", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-20", seen: true, photo: "" },
   { name: "Green-Barred Woodpecker", scientific: "Colaptes melanochloros", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-20", seen: true, photo: "" },
   { name: "Western Cattle-Egret", scientific: "Ardea ibis", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-20", seen: true, photo: "" },
-  { name: "Yellow-Chevroned Parakeet", scientific: "Brotogeris chiriri", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-19", seen: true, photo: "" },
-  { name: "Bananaquit", scientific: "Coereba flaveola", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-18", seen: true, photo: "" },
-  { name: "Southern House Wren", scientific: "Troglodytes musculus", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-18", seen: true, photo: "" },
+  { name: "Yellow-Chevroned Parakeet", scientific: "Brotogeris chiriri", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-31", seen: true, photo: "photos/Brazil/sao-paulo/yellow-chevroned-parakeet.png" },
+  { name: "Bananaquit", scientific: "Coereba flaveola", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-31", seen: true, photo: "photos/Brazil/sao-paulo/bananaquit.png" },
+  { name: "Southern House Wren", scientific: "Troglodytes musculus", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-31", seen: true, photo: "photos/Brazil/sao-paulo/southern-house-wren.png" },
   { name: "Rufous-Bellied Thrush", scientific: "Turdus rufiventris", place: "Vinhedo, Sao Paulo", country: "Brazil", date: "2026-12-28", seen: true, photo: "" },
   
 
