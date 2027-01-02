@@ -28,6 +28,8 @@
   .text p { margin: 3px 0; color: #45555b; }
   .text .description { margin-top: 10px; color: #1d2a30; max-width: 65ch; overflow-wrap: anywhere; }
 
+  .text audio { display: block; width: 100%; max-width: 420px; margin-top: 12px; }
+
   /* Phones: names go in a short scrolling box above the birds */
   @media (max-width: 720px) {
     body { padding: 14px; }
@@ -116,19 +118,28 @@ function add(parent, tag, text, className) {
 // "Great Kiskadee" becomes "great-kiskadee", used for links to each bird
 const slug = name => name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-");
 
+// Two entries can share a name (adult and juvenile), so repeats get -2, -3...
+const ids = new Map();
+const used = {};
+for (const b of birds) {
+  const id = slug(b.name);
+  used[id] = (used[id] || 0) + 1;
+  ids.set(b, used[id] > 1 ? id + "-" + used[id] : id);
+}
+
 function show() {
   const term = search.value.trim().toLowerCase();
   const list = birds
     .filter(b => [b.name, b.scientific, b.place, b.country].join(" ").toLowerCase().includes(term))
     .sort(sorters[sort.value]);
 
-  document.getElementById("count").textContent = list.length;
+  document.getElementById("count").textContent = list.filter(b => b.count !== false).length;
   grid.replaceChildren();
   names.replaceChildren();
 
   for (const b of list) {
     const card = add(grid, "div", "", "card");
-    card.id = slug(b.name);
+    card.id = ids.get(b);
     add(names, "a", b.name).href = "#" + card.id;
 
     if (b.photo) {
@@ -153,6 +164,18 @@ function show() {
     if (where) add(text, "p", where);
     const dateLine = add(text, "p", (b.photo ? "Date of photograph: " : "Date of first sighting: ") + formatDate(b.date));
     if (b.description) add(text, "p", b.description, "description");
+    if (b.audio) {
+      const player = add(text, "audio");
+      player.controls = true;
+      player.preload = "none"; // only downloads when someone presses play
+      player.setAttribute("aria-label", "Recording of " + b.name);
+      player.onerror = () => {
+        const msg = document.createElement("p");
+        msg.textContent = "Recording couldn't be loaded.";
+        player.replaceWith(msg);
+      };
+      player.src = b.audio;
+    }
   }
 }
 
